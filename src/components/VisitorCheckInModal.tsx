@@ -126,7 +126,7 @@ export const VisitorCheckInModal: React.FC<VisitorCheckInModalProps> = ({
               onClick={onClose}
               className="mt-2 px-4 py-2 rounded-lg text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white"
             >
-              Return to BioReg
+              Return to Kyro
             </button>
           </div>
         ) : (

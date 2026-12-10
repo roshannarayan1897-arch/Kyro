@@ -139,7 +139,7 @@ export const CoverLetterDrawer: React.FC<CoverLetterDrawerProps> = ({
 
   const handleDownloadTxt = () => {
     const safeCode = result.rule.code.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const filename = `BioReg_${result.agency}_${safeCode}_CoverLetter.txt`;
+    const filename = `Kyro_${result.agency}_${safeCode}_CoverLetter.txt`;
     const blob = new Blob([letterText], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

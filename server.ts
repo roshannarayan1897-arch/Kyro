@@ -492,11 +492,11 @@ Tone: Authoritative, precise, formal regulatory CMC prose (${detailLevel === 'co
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`BioReg server running on http://0.0.0.0:${PORT}`);
+    console.log(`Kyro server running on http://0.0.0.0:${PORT}`);
   });
 }
 
 createServer().catch((err) => {
-  console.error('Failed to start BioReg server:', err);
+  console.error('Failed to start Kyro server:', err);
   process.exit(1);
 });

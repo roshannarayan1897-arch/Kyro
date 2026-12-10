@@ -26,11 +26,11 @@ import {
   SubmissionProfile,
 } from './types/regulatory';
 
-const STORAGE_RULES_KEY = 'bioreg_custom_rules_v4';
-const STORAGE_SETTINGS_KEY = 'bioreg_ai_settings_v1';
-const STORAGE_THEME_KEY = 'bioreg_dark_mode_v1';
-const SESSION_PAGEVIEW_KEY = 'bioreg_session_pageview_v1';
-const SESSION_CHECKIN_DISMISSED_KEY = 'bioreg_checkin_dismissed_v1';
+const STORAGE_RULES_KEY = 'kyro_custom_rules_v4';
+const STORAGE_SETTINGS_KEY = 'kyro_ai_settings_v1';
+const STORAGE_THEME_KEY = 'kyro_dark_mode_v1';
+const SESSION_PAGEVIEW_KEY = 'kyro_session_pageview_v1';
+const SESSION_CHECKIN_DISMISSED_KEY = 'kyro_checkin_dismissed_v1';
 
 const DEFAULT_AI_SETTINGS: AISettings = {
   hybridMode: true,
@@ -50,7 +50,9 @@ const DEFAULT_AI_SETTINGS: AISettings = {
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(STORAGE_THEME_KEY) === 'true';
+      const saved =
+        localStorage.getItem(STORAGE_THEME_KEY) ?? localStorage.getItem('bioreg_dark_mode_v1');
+      return saved === 'true';
     } catch {
       return false;
     }
@@ -58,7 +60,8 @@ export default function App() {
 
   const [rules, setRules] = useState<BiologicRule[]>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_RULES_KEY);
+      const saved =
+        localStorage.getItem(STORAGE_RULES_KEY) ?? localStorage.getItem('bioreg_custom_rules_v4');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -71,7 +74,8 @@ export default function App() {
 
   const [aiSettings, setAiSettings] = useState<AISettings>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_SETTINGS_KEY);
+      const saved =
+        localStorage.getItem(STORAGE_SETTINGS_KEY) ?? localStorage.getItem('bioreg_ai_settings_v1');
       if (saved) {
         return { ...DEFAULT_AI_SETTINGS, ...JSON.parse(saved) };
       }
@@ -361,7 +365,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `BioReg_${predictionResult.agency}_${predictionResult.rule.code}.json`;
+    a.download = `Kyro_${predictionResult.agency}_${predictionResult.rule.code}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -452,7 +456,7 @@ export default function App() {
       <footer className="no-print border-t border-slate-200 dark:border-slate-800 py-4 px-4 sm:px-6 text-xs text-slate-500 dark:text-slate-400">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <span>
-            BioReg · Post-Approval Biologics Variation Predictor ({rules.length} Modular Rules Loaded)
+            Kyro · Post-Approval Biologics Variation Predictor ({rules.length} Modular Rules Loaded)
           </span>
           <div className="flex flex-wrap items-center gap-3">
             <span>

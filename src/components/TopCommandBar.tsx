@@ -46,7 +46,7 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
               <Dna className="w-4 h-4" />
             </div>
             <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0">
-              BioReg
+              Kyro
             </span>
           </div>
 

@@ -58,7 +58,7 @@ export const RuleEditorModal: React.FC<RuleEditorModalProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'bioreg_biologics_rules.json';
+    a.download = 'kyro_biologics_rules.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
